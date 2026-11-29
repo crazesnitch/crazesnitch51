@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crazesnitch | Official Music</title>
+<meta name="description" content="Listen to music by Crazesnitch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a1060;--panel:#371a7a;--ink:#fff;--muted:#c9bdf0;--accent:#ffc93c;--accent-ink:#2a1060}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:1.05rem;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:3rem 1.25rem 5rem}
+h1{font-family:'Bowlby One','Impact',sans-serif;font-weight:400;font-size:clamp(3rem,16vw,6.5rem);line-height:.95;margin:0 0 1rem;letter-spacing:-.01em;color:var(--accent)}
+.tag{max-width:30ch;color:var(--muted);margin:0 0 2.5rem}
+h2{font-size:1.25rem;margin:0 0 1rem}
+.tracks{list-style:none;margin:0 0 3rem;padding:0;border-top:2px solid var(--panel)}
+.track{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:2px solid var(--panel)}
+.track button{flex:none;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-size:1.1rem;cursor:pointer}
+.track.playing button{background:#fff}
+.track .name{font-weight:700}
+.track .date{color:var(--muted);font-size:.9rem}
+.empty{padding:1.25rem 0;color:var(--muted)}
+audio{width:100%;margin:0 0 3rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+.links a{display:inline-block;padding:.75rem 1.25rem;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700}
+.links a.wa{background:var(--accent);color:var(--accent-ink)}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Crazesnitch</h1>
+  <p class="tag">New songs are posted here as soon as they drop.</p>
+
+  <h2>Songs</h2>
+  <audio id="player" controls preload="none"></audio>
+  <ul class="tracks" id="tracks"></ul>
+
+  <h2>Follow and contact</h2>
+  <div class="links">
+    <a class="wa" href="https://wa.me/263779862192">WhatsApp</a>
+    <a href="https://www.youtube.com/@crazesnitch51">YouTube</a>
+    <a href="https://www.tiktok.com/@crazesnitch">TikTok</a>
+  </div>
+  <footer>&copy; Crazesnitch</footer>
+</main>
+
+<script>
+/* ADD NEW SONGS HERE. Newest first.
+   Put the MP3 file inside the "songs" folder, then add a line like this:
+   { title: "Song Name", file: "songs/song-name.mp3", date: "December 2026" },
+*/
+var SONGS = [
+  { title: "Ndadeedzera", file: "songs/ndadeedzera.mp3", note: "A Shona story of a man who had an imaginary girl in his mind all along." }
+];
+
+var list = document.getElementById('tracks');
+var player = document.getElementById('player');
+var current = null;
+
+if (SONGS.length === 0) {
+  list.innerHTML = '<li class="empty">First song coming soon.</li>';
+  player.style.display = 'none';
+}
+
+SONGS.forEach(function (s) {
+  var li = document.createElement('li');
+  li.className = 'track';
+  var btn = document.createElement('button');
+  btn.setAttribute('aria-label', 'Play ' + s.title);
+  btn.textContent = '\u25B6';
+  var info = document.createElement('div');
+  var name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = s.title;
+  info.appendChild(name);
+  if (s.note) {
+    var n = document.createElement('div');
+    n.className = 'date';
+    n.textContent = s.note;
+    info.appendChild(n);
+  }
+  if (s.date) {
+    var d = document.createElement('div');
+    d.className = 'date';
+    d.textContent = s.date;
+    info.appendChild(d);
+  }
+  li.appendChild(btn);
+  li.appendChild(info);
+  list.appendChild(li);
+
+  btn.addEventListener('click', function () {
+    if (current === li && !player.paused) { player.pause(); return; }
+    if (current !== li) { player.src = s.file; }
+    if (current) { current.classList.remove('playing'); current.querySelector('button').textContent = '\u25B6'; }
+    current = li;
+    player.play();
+  });
+});
+
+player.addEventListener('play', function () {
+  if (current) { current.classList.add('playing'); current.querySelector('button').textContent = '\u275A\u275A'; }
+});
+player.addEventListener('pause', function () {
+  if (current) { current.classList.remove('playing'); current.querySelector('button').textContent = '\u25B6'; }
+});
+</script>
+</body>
+</html>
